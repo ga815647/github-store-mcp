@@ -1,0 +1,35 @@
+/**
+ * github-store-mcp — a remote MCP that does line-level edits to a GitHub repo.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "github-store-mcp",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-10",
+	"compatibility_flags": ["nodejs_compat"],
+	"migrations": [
+		{
+			"new_sqlite_classes": ["GithubStoreMCP"],
+			"tag": "v1",
+		},
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "GithubStoreMCP",
+				"name": "MCP_OBJECT",
+			},
+		],
+	},
+	// Non-secret defaults for the target content repo. Override per request with
+	// the owner/repo/branch tool params, or per connector if you deploy more.
+	"vars": {
+		"GITHUB_OWNER": "ga815647",
+		"GITHUB_REPO": "fellow-aiden-context",
+		"GITHUB_BRANCH": "main",
+	},
+	"observability": {
+		"enabled": true,
+	},
+}

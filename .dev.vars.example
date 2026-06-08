@@ -1,0 +1,11 @@
+# Copy to `.dev.vars` for local `wrangler dev`. Never commit `.dev.vars`.
+
+# Fine-grained GitHub PAT — scope it to ONLY the target content repo
+# (e.g. ga815647/fellow-aiden-context) with Repository permissions:
+#   Contents: Read and write
+GITHUB_TOKEN=github_pat_xxx
+
+# Long random string you choose; it gates the public /mcp endpoint.
+# Generate one (PowerShell):
+#   [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Max 256 }))
+MCP_AUTH_TOKEN=generate_a_long_random_string
